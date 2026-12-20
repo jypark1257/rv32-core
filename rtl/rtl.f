@@ -1,0 +1,11 @@
+rtl/rv32_cdecoder.sv
+rtl/rv32_decoder.sv
+rtl/rv32_alu.sv
+rtl/rv32_regfile.sv
+rtl/rv32_muldiv.sv
+rtl/rv32_csr.sv
+rtl/rv32_fetch.sv
+rtl/rv32_timer.sv
+rtl/rv32_core.sv
+rtl/rv32_ahb_tcm_slave.sv
+rtl/rv32_core_top.sv

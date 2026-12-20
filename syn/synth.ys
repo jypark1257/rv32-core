@@ -1,0 +1,11 @@
+# Copyright 2026 Jiyong Park
+# SPDX-License-Identifier: Apache-2.0
+#
+# Generic (technology independent) synthesis of rv32_core_top.
+# Run with:  make synth   (log: build/syn/yosys.log)
+read_verilog -sv -I rtl rtl/rv32_cdecoder.sv rtl/rv32_decoder.sv rtl/rv32_alu.sv rtl/rv32_regfile.sv rtl/rv32_muldiv.sv rtl/rv32_csr.sv rtl/rv32_fetch.sv rtl/rv32_timer.sv rtl/rv32_core.sv rtl/rv32_ahb_tcm_slave.sv rtl/rv32_core_top.sv
+synth -top rv32_core_top -flatten
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+opt_clean
+stat
+check -assert
